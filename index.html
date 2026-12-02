@@ -11,6 +11,10 @@
 <header class="header-bar">
   <a class="logo">MAYZA.dev</a>
   <input type="checkbox" id="nav-toggle">
+  <div class="header-actions">
+    <button id="dark-toggle" type="button" title="Mode Gelap">🌙</button>
+    <button id="lang-toggle" type="button">ID | EN</button>
+  </div>
   <label for="nav-toggle" class="hamburger">☰</label>
   <nav class="nav-links">
     <a href="#beranda">Beranda</a>
@@ -28,7 +32,7 @@
 <section class="hero" id="home">
   <div class="hero-text">
     <p>👋 <span data-id="Halo, saya" data-en="Hello, I'm">Halo, saya</span></p>
-    <h1>Mayza Elya<br><span>Azmina</span></h1>
+    <h1 data-id="Mayza Elya<br><span>Azmina</span>" data-en="Mayza Elya<br><span>Azmina</span>">Mayza Elya<br><span>Azmina</span></h1>
     <p class="role">X PPLG B | Siswi PPLG | Calon Web Developer</p>
     <p data-id="Saya siswi kelas X PPLG B yang sedang belajar menjadi Web Developer. Saya suka membuat website yang lucu, rapi, dan mudah dipakai, serta membuat game edukasi di Scratch." data-en="I am a 10th grade PPLG B student learning to become a Web Developer. I love making cute, neat, and easy-to-use websites, and educational games in Scratch.">Saya siswi kelas X PPLG B yang sedang belajar menjadi Web Developer. Saya suka membuat website yang lucu, rapi, dan mudah dipakai, serta membuat game edukasi di Scratch.</p>
     <a href="#projects" class="btn btn-primary" data-id="Lihat Proyek →" data-en="View Projects →">Lihat Proyek →</a>
@@ -189,7 +193,7 @@
     <button class="btn btn-primary" type="submit">Kirim Pesan</button>
   </form>
   <br>
-  <p>📧 Email: <a href="mailto:zyaa8394@gmail.com">zyaa8394@gmail.com</a> | 💼 <a href="https://github.com/" target="_blank">GitHub</a> | 🔗 <a href="https://linkedin.com/" target="_blank">LinkedIn</a></p>
+  <p>📧 Email: <a href="mailto:zyaa8394@gmail.com">zyaa8394@gmail.com</a> | 💼 <a href="https://github.com/mayzayaa" target="_blank" rel="noopener noreferrer">GitHub</a> | 🔗 <a href="https://www.linkedin.com/in/mayza-elya-azmina" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
 </section>
 
 <!-- 9. NAVIGASI & FOOTER - WAJIB -->
@@ -206,5 +210,45 @@
 <div id="toast">Aplikasi email akan dibuka untuk mengirim pesan.</div>
 
 <script src="js/script.js"></script>
+<script>
+  (() => {
+    const darkToggle = document.getElementById("dark-toggle");
+    const langToggle = document.getElementById("lang-toggle");
+    const savedTheme = localStorage.getItem("mayza-dark-mode") || localStorage.getItem("mayza-theme");
+    const savedLanguage = localStorage.getItem("mayza-language") === "en" ? "en" : "id";
+
+    function setTheme(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      document.body.dataset.theme = isDark ? "dark" : "light";
+      darkToggle.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("mayza-dark-mode", isDark ? "dark" : "light");
+      localStorage.setItem("mayza-theme", isDark ? "dark" : "light");
+    }
+
+    function setLanguage(language) {
+      document.querySelectorAll("[data-id][data-en]").forEach((element) => {
+        const translation = element.dataset[language];
+        if (element.tagName === "H1") {
+          element.innerHTML = translation;
+        } else {
+          element.textContent = translation;
+        }
+      });
+      localStorage.setItem("mayza-language", language);
+    }
+
+    setTheme(savedTheme === "dark");
+    setLanguage(savedLanguage);
+
+    darkToggle.addEventListener("click", () => {
+      setTheme(!document.body.classList.contains("dark-mode"));
+    });
+
+    langToggle.addEventListener("click", () => {
+      const currentLanguage = localStorage.getItem("mayza-language") || "id";
+      setLanguage(currentLanguage === "id" ? "en" : "id");
+    });
+  })();
+</script>
 </body>
 </html>

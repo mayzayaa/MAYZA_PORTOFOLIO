@@ -1079,3 +1079,45 @@ footer a, section a:not(.btn) {
 .hamburger{ display:none; font-size:28px; cursor:pointer; }
 .nav-links{ display:flex; gap:18px; }
 @media (max-width:768px){ .hamburger{ display:block; } .nav-links{ display:none; flex-direction:column; position:absolute; top:60px; left:0; width:100%; background:white; padding:20px; } #nav-toggle:checked ~ .nav-links{ display:flex; } }
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#dark-toggle,
+#lang-toggle {
+    min-height: 42px;
+    border: 1px solid #ddd;
+    border-radius: 999px;
+    color: #333;
+    background: white;
+    cursor: pointer;
+}
+
+#dark-toggle {
+    width: 42px;
+    padding: 0;
+    font-size: 18px;
+}
+
+#lang-toggle {
+    padding: 0 12px;
+    font-size: 12px;
+}
+
+body.dark-mode {
+    color: white;
+    background: #1a1a2e;
+}
+
+body.dark-mode .header-bar,
+body.dark-mode .nav-links {
+    background: #222;
+}
+
+body.dark-mode .nav-links a {
+    color: white;
+}
