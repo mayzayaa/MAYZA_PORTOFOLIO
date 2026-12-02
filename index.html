@@ -8,24 +8,20 @@
 </head>
 <body data-theme="light">
 
-<header>
-  <div class="logo">MAYZA<span>.dev</span></div>
-  <button class="menu-toggle" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav">☰</button>
-  <nav id="nav">
-    <a href="#home" data-id="Beranda" data-en="Home">Beranda</a>
-    <a href="#about" data-id="Tentang" data-en="About">Tentang</a>
-    <a href="#skills" data-id="Keahlian" data-en="Skills">Keahlian</a>
-    <a href="#journey" data-id="Perjalanan & Aktivitas" data-en="Journey & Activities">Perjalanan & Aktivitas</a>
-    <a href="#projects" data-id="Proyek" data-en="Projects">Proyek</a>
-    <a href="#experience" data-id="Pengalaman" data-en="Experience">Pengalaman</a>
-    <a href="#blog" data-id="Blog" data-en="Blog">Blog</a>
-    <a href="#contact" data-id="Kontak" data-en="Contact">Kontak</a>
+<header class="header-bar">
+  <a class="logo">MAYZA.dev</a>
+  <input type="checkbox" id="nav-toggle">
+  <label for="nav-toggle" class="hamburger">☰</label>
+  <nav class="nav-links">
+    <a href="#beranda">Beranda</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#keahlian">Keahlian</a>
+    <a href="#perjalanan">Perjalanan & Aktivitas</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#pengalaman">Pengalaman</a>
+    <a href="#blog">Blog</a>
+    <a href="#kontak">Kontak</a>
   </nav>
-  <div class="controls">
-    <button class="icon-btn" onclick="toggleTheme()" title="Mode Gelap / Terang">🌙</button>
-    <button class="icon-btn" onclick="toggleLang()" id="langBtn">ID</button>
-    <a href="#contact" class="btn btn-primary" data-id="Hubungi" data-en="Hire Me">Hubungi</a>
-  </div>
 </header>
 
 <!-- 1. BERANDA / HOME - WAJIB -->
@@ -209,36 +205,6 @@
 </div></div>
 <div id="toast">Aplikasi email akan dibuka untuk mengirim pesan.</div>
 
-<script>
-  (() => {
-    const hamburger = document.getElementById("hamburger");
-    const nav = document.getElementById("nav");
-
-    function closeNavigationMenu() {
-      hamburger.classList.remove("active");
-      nav.classList.remove("active");
-      hamburger.textContent = "☰";
-      hamburger.setAttribute("aria-expanded", "false");
-      hamburger.setAttribute("aria-label", "Buka menu navigasi");
-    }
-
-    hamburger.addEventListener("click", () => {
-      const isExpanded = hamburger.classList.toggle("active");
-      nav.classList.toggle("active", isExpanded);
-      hamburger.textContent = isExpanded ? "✕" : "☰";
-      hamburger.setAttribute("aria-expanded", String(isExpanded));
-      hamburger.setAttribute("aria-label", isExpanded ? "Tutup menu navigasi" : "Buka menu navigasi");
-    });
-
-    nav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) closeNavigationMenu();
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth >= 768) closeNavigationMenu();
-    });
-  })();
-</script>
 <script src="js/script.js"></script>
 </body>
 </html>
