@@ -60,7 +60,7 @@ nav a:hover {
     cursor: pointer;
 }
 
-#menuBtn {
+#hamburger {
     display: none;
 }
 
@@ -362,7 +362,7 @@ body.dark footer {
         padding: 15px 5%;
     }
 
-    #menuBtn {
+    #hamburger {
         display: inline-block;
     }
 
@@ -1013,7 +1013,7 @@ footer a, section a:not(.btn) {
     display: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     header {
         position: sticky;
         margin: 8px 12px 0;
@@ -1021,7 +1021,7 @@ footer a, section a:not(.btn) {
         border-radius: 16px;
     }
 
-    #menuBtn {
+    #hamburger {
         display: inline-grid;
         width: 42px;
         height: 42px;

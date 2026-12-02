@@ -10,8 +10,8 @@
 
 <header>
   <div class="logo">MAYZA<span>.dev</span></div>
-  <button class="menu-toggle" id="menuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-navigation">☰</button>
-  <nav id="primary-navigation">
+  <button class="menu-toggle" id="hamburger" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav id="nav">
     <a href="#home" data-id="Beranda" data-en="Home">Beranda</a>
     <a href="#about" data-id="Tentang" data-en="About">Tentang</a>
     <a href="#skills" data-id="Keahlian" data-en="Skills">Keahlian</a>
@@ -210,29 +210,34 @@
 <div id="toast">Aplikasi email akan dibuka untuk mengirim pesan.</div>
 
 <script>
-  const menuButton = document.getElementById("menuBtn");
-  const primaryNavigation = document.getElementById("primary-navigation");
+  (() => {
+    const hamburger = document.getElementById("hamburger");
+    const nav = document.getElementById("nav");
 
-  function closeNavigationMenu() {
-    primaryNavigation.classList.remove("active");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Buka menu navigasi");
-  }
+    function closeNavigationMenu() {
+      hamburger.classList.remove("active");
+      nav.classList.remove("active");
+      hamburger.textContent = "☰";
+      hamburger.setAttribute("aria-expanded", "false");
+      hamburger.setAttribute("aria-label", "Buka menu navigasi");
+    }
 
-  menuButton.addEventListener("click", () => {
-    const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-    primaryNavigation.classList.toggle("active", !isExpanded);
-    menuButton.setAttribute("aria-expanded", String(!isExpanded));
-    menuButton.setAttribute("aria-label", isExpanded ? "Buka menu navigasi" : "Tutup menu navigasi");
-  });
+    hamburger.addEventListener("click", () => {
+      const isExpanded = hamburger.classList.toggle("active");
+      nav.classList.toggle("active", isExpanded);
+      hamburger.textContent = isExpanded ? "✕" : "☰";
+      hamburger.setAttribute("aria-expanded", String(isExpanded));
+      hamburger.setAttribute("aria-label", isExpanded ? "Tutup menu navigasi" : "Buka menu navigasi");
+    });
 
-  primaryNavigation.addEventListener("click", (event) => {
-    if (event.target.closest("a")) closeNavigationMenu();
-  });
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) closeNavigationMenu();
+    });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 768) closeNavigationMenu();
-  });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 768) closeNavigationMenu();
+    });
+  })();
 </script>
 <script src="js/script.js"></script>
 </body>
