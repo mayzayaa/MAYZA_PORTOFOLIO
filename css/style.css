@@ -1121,3 +1121,11 @@ body.dark-mode .nav-links {
 body.dark-mode .nav-links a {
     color: white;
 }
+
+@media (max-width: 768px) {
+    .header-actions,
+    .hamburger {
+        position: relative;
+        z-index: 1001;
+    }
+}
