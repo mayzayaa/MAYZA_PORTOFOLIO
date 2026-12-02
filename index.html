@@ -10,7 +10,8 @@
 
 <header>
   <div class="logo">MAYZA<span>.dev</span></div>
-  <nav>
+  <button class="menu-toggle" id="menuBtn" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+  <nav id="primary-navigation">
     <a href="#home" data-id="Beranda" data-en="Home">Beranda</a>
     <a href="#about" data-id="Tentang" data-en="About">Tentang</a>
     <a href="#skills" data-id="Keahlian" data-en="Skills">Keahlian</a>
@@ -208,6 +209,31 @@
 </div></div>
 <div id="toast">Aplikasi email akan dibuka untuk mengirim pesan.</div>
 
+<script>
+  const menuButton = document.getElementById("menuBtn");
+  const primaryNavigation = document.getElementById("primary-navigation");
+
+  function closeNavigationMenu() {
+    primaryNavigation.classList.remove("active");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Buka menu navigasi");
+  }
+
+  menuButton.addEventListener("click", () => {
+    const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+    primaryNavigation.classList.toggle("active", !isExpanded);
+    menuButton.setAttribute("aria-expanded", String(!isExpanded));
+    menuButton.setAttribute("aria-label", isExpanded ? "Buka menu navigasi" : "Tutup menu navigasi");
+  });
+
+  primaryNavigation.addEventListener("click", (event) => {
+    if (event.target.closest("a")) closeNavigationMenu();
+  });
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 768) closeNavigationMenu();
+  });
+</script>
 <script src="js/script.js"></script>
 </body>
 </html>
