@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kulakoding Gamestudio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Poppins, "Segoe UI", sans-serif;
+      color: #493743;
+      background: #fff7fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #f8ddeb, transparent 38%), #fff7fb;
+    }
+
+    header {
+      padding: 34px 20px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(135deg, #a855f7, #e879a9);
+    }
+
+    header h1 { margin: 0 0 8px; }
+    header p { margin: 0; }
+
+    main {
+      width: min(100% - 32px, 960px);
+      margin: 32px auto;
+    }
+
+    h2 { margin: 36px 0 16px; }
+
+    .game, .price-box {
+      margin: 16px 0;
+      padding: 22px;
+      border: 1px solid #f0d9e7;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 10px 28px rgba(109, 55, 83, .08);
+    }
+
+    .game h3, .price-box h3 { margin-top: 0; }
+
+    .game iframe {
+      display: block;
+      width: min(100%, 485px);
+      aspect-ratio: 485 / 402;
+      margin: 18px auto;
+      border: 0;
+      border-radius: 12px;
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .price-box { margin: 0; }
+    .price-box h3 { color: #a855a0; }
+
+    input {
+      width: min(100%, 360px);
+      margin: 8px 8px 8px 0;
+      padding: 12px 14px;
+      border: 1px solid #e8c8da;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    button, .button {
+      display: inline-block;
+      margin: 6px 6px 6px 0;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: #a855a0;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button.secondary { color: #8d3e7d; background: #f7e6f1; }
+    button:hover, .button:hover { filter: brightness(.95); }
+    #hasil { min-height: 28px; margin-top: 10px; font-weight: 600; }
+
+    @media (max-width: 520px) {
+      header { padding: 28px 16px; }
+      main { width: min(100% - 24px, 960px); margin: 22px auto; }
+      .game, .price-box { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Kulakoding Gamestudio</h1>
+    <p>Jasa Pembuatan Game Scratch</p>
+  </header>
+
+  <main>
+    <h2>Katalog Game Kami</h2>
+    <section class="game">
+      <h3>Dream Walker</h3>
+      <p>Proyek game Scratch Dream Walker. Unduh berkas proyek untuk membukanya di Scratch.</p>
+      <a class="button" href="assets/dream-walker.sb3" download>Unduh Dream Walker</a>
+    </section>
+
+    <section class="game">
+      <h3>Tebak Warna</h3>
+      <p>Mainkan game Scratch Tebak Warna langsung dari katalog.</p>
+      <iframe src="https://scratch.mit.edu/projects/1446552050/embed"
+        title="Game Scratch Tebak Warna" allowtransparency="true"
+        allowfullscreen loading="lazy"></iframe>
+      <a class="button secondary" href="assets/game-tebak-warna.sb3" download>Unduh proyek Scratch</a>
+      <a class="button secondary" href="https://scratch.mit.edu/projects/1446552050/"
+        target="_blank" rel="noopener noreferrer">Buka di Scratch</a>
+    </section>
+
+    <h2>Katalog Paket</h2>
+    <div class="packages">
+      <section class="price-box"><h3>Basic</h3><p><b>Rp 250.000</b><br>1 Game</p></section>
+      <section class="price-box"><h3>Premium</h3><p><b>Rp 500.000</b><br>3 Game</p></section>
+      <section class="price-box"><h3>Enterprise</h3><p><b>Rp 1.000.000</b><br>5 Game Kustom</p></section>
+    </div>
+
+    <h2>Kalkulator Paket</h2>
+    <p>Ketik: Basic / Premium / Enterprise</p>
+    <form id="kalkulator">
+      <label for="paket">Nama paket</label><br>
+      <input type="text" id="paket" placeholder="Ketik paket..." autocomplete="off">
+      <button type="submit">Hitung</button>
+    </form>
+    <div id="hasil" aria-live="polite"></div>
+  </main>
+
+  <script>
+    document.getElementById("kalkulator").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const paket = document.getElementById("paket").value.trim().toLowerCase();
+      const daftarPaket = {
+        basic: { harga: 250000, kuota: "1 Game" },
+        premium: { harga: 500000, kuota: "3 Game" },
+        enterprise: { harga: 1000000, kuota: "5 Game Kustom" }
+      };
+      const pilihan = daftarPaket[paket];
+      document.getElementById("hasil").textContent = pilihan
+        ? `Harga: Rp ${pilihan.harga.toLocaleString("id-ID")} - ${pilihan.kuota}`
+        : "Paket tidak ditemukan";
+    });
+  </script>
+</body>
+</html>
