@@ -694,7 +694,7 @@ body[data-theme="dark"] .hero {
     margin-top: 24px;
 }
 
-.card, .testi {
+.card {
     overflow: hidden;
     border: 1px solid var(--border);
     border-radius: 22px;
@@ -703,7 +703,7 @@ body[data-theme="dark"] .hero {
     transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
-.card-body, .testi {
+.card-body {
     padding: 24px;
 }
 
@@ -718,7 +718,7 @@ body[data-theme="dark"] .hero {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .card:not(.project-card):hover, .testi:hover {
+    .card:not(.project-card):hover {
         transform: translateY(-4px);
         border-color: var(--accent);
         box-shadow: 0 22px 48px rgba(109, 55, 83, .14);
