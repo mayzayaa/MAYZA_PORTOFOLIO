@@ -87,9 +87,11 @@ function openDetail(projectId) {
         return;
     }
 
-    const gameEmbed = projectId === 2
-        ? `<iframe class="scratch-embed" src="https://scratch.mit.edu/projects/1446552050/embed" allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen title="Game Tebak Warna"></iframe>`
-        : "";
+    const gameEmbeds = {
+        2: `<iframe class="scratch-embed" src="https://scratch.mit.edu/projects/1446552050/embed" allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen title="Game Tebak Warna"></iframe>`,
+        4: `<iframe class="scratch-embed" src="https://scratch.mit.edu/projects/1447252426/embed" allowtransparency="true" frameborder="0" scrolling="no" allowfullscreen title="Game Dream Walker"></iframe>`
+    };
+    const gameEmbed = gameEmbeds[projectId] || "";
     document.getElementById("detailContent").innerHTML =
         `<h2>${project.title}</h2><p>${project.description}</p><p><b>Teknologi:</b> ${project.technologies}</p>${gameEmbed}`;
     document.getElementById("detailModal").classList.add("open");
